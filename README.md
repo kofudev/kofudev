@@ -44,16 +44,12 @@ Mon plus gros projet : un serveur roleplay sur *Nova-Life*, avec jusqu'à 47 jou
 - **[Duo](https://github.com/kofudev/duo)** — une app Windows qui fait travailler Codex et Claude Code sur le même projet : un seul prompt, on suit leur discussion, puis ils se partagent le travail et se relisent. <sub>[Site](https://duo.varelia.fr) · [Télécharger](https://github.com/kofudev/duo/releases/latest)</sub>
 - **[TRACE](https://trace.varelia.fr)** — comprendre son temps sur son PC : mesure locale, sauvegarde chiffrée de bout en bout. En Rust.
 - **Liseré** — une barre du haut pour Windows 11, en Rust : îlot d'activité, lanceur, commandes rapides.
-- **CustomWindows** — un environnement Windows 11 réglé au millimètre, et réversible.
-- **Focus** — une app de bureau pour rester concentré : minuteur, notes, tâches et blocage d'applications.
 - **[Valcademy](https://valcademy.varelia.fr)** — des cours de programmation gratuits en français, avec du vrai code exécuté dans le navigateur.
 - **[Varelia](https://varelia.fr)** — le studio qui regroupe tout ça : [applications](https://app.varelia.fr), [bots Discord](https://bots.varelia.fr) et [état des services](https://status.varelia.fr).
 
 ## Projets d'école
 
-- **[Veripassure](https://learn.varelia.fr)** — une alarme de porte sur Raspberry Pi 5 (capteur à ultrasons, buzzer) avec une appli qui envoie des notifications push. Le lien mène au compte rendu et à un guide pour la refaire.
 - **[StaffManager](https://github.com/kofudev/gestion-staff)** — un petit gestionnaire d'équipe en Python, dans le terminal.
-- **Lanterna**, un Tamagotchi multijoueur en réseau local (FastAPI, WebSocket), et **Vers la lune**, un jeu de gestion de colonie en Python.
 
 ## En ce moment
 
