@@ -31,7 +31,6 @@ Mon plus gros projet : un serveur roleplay sur *Nova-Life*, avec jusqu'à 47 jou
 ## Sites et bots Discord
 
 - **Varelia Équipe** — le site et le bot Discord qui gèrent l'équipe de staff de Varelia RP, en TypeScript, avec Fastify, React et discord.js.
-- **[Orizon Esport](https://orizonesport.vercel.app)** — le site d'une équipe esport française (Rocket League, Fortnite), avec un espace membre pour les joueurs et le staff.
 - **Bots Discord** — TASHKY (modération, tickets, panel web), un bot communautaire multilingue pour Grow a Bee Garden, et un bot multifonction en discord.js (modération, jeux, économie, niveaux).
 
 ## Jeux et mods
