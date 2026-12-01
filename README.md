@@ -9,7 +9,7 @@ et je fabrique à côté des sites, des bots Discord, des jeux, des mods et des 
 
 <sub>French developer. I run a Nova-Life roleplay server and build websites, Discord bots, games, mods and Windows tools.</sub>
 
-[varelia.fr](https://varelia.fr) &nbsp;·&nbsp; [rp.varelia.fr](https://rp.varelia.fr) &nbsp;·&nbsp; [Discord](https://discord.gg/w5HjMSM3XG)
+[varelia.fr](https://varelia.fr) &nbsp;·&nbsp; [rp.varelia.fr](https://rp.varelia.fr) &nbsp;·&nbsp; [Discord](https://discord.gg/w5HjMSM3XG) &nbsp;·&nbsp; [contact@varelia.fr](mailto:contact@varelia.fr)
 
 </div>
 
@@ -138,6 +138,7 @@ Mon plus gros projet : un serveur roleplay sur *Nova-Life*, avec jusqu'à 47 jou
 ## Me trouver
 
 Le plus simple, c'est Discord : passe sur le serveur **[Varelia · Développement](https://discord.gg/w5HjMSM3XG)**.<br>
+Pour un projet ou une demande pro, écris à **[contact@varelia.fr](mailto:contact@varelia.fr)**.<br>
 Tu peux aussi me laisser un mot dans **[la boîte à Kofu](https://messages.varelia.fr)**, sans créer de compte. Pour le RP, tout part de **[rp.varelia.fr](https://rp.varelia.fr)**.
 
 ---
