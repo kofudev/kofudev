@@ -51,48 +51,48 @@ j'entraîne **ARIA**, une IA qui tourne en local sans aucune API, et je bricole 
 ## Ma stack
 
 **Langages**<br>
-<img alt="C#" src="https://img.shields.io/badge/C%23-050818?style=flat-square&logo=dotnet&logoColor=BFE6FF" />
-<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-050818?style=flat-square&logo=typescript&logoColor=BFE6FF" />
-<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-050818?style=flat-square&logo=javascript&logoColor=BFE6FF" />
-<img alt="Python" src="https://img.shields.io/badge/Python-050818?style=flat-square&logo=python&logoColor=BFE6FF" />
-<img alt="Rust" src="https://img.shields.io/badge/Rust-050818?style=flat-square&logo=rust&logoColor=BFE6FF" />
-<img alt="Java" src="https://img.shields.io/badge/Java-050818?style=flat-square&logo=openjdk&logoColor=BFE6FF" />
-<img alt="Lua" src="https://img.shields.io/badge/Lua-050818?style=flat-square&logo=lua&logoColor=BFE6FF" />
+<img alt="C#" src="https://img.shields.io/badge/C%23-050818?style=flat-square&logo=dotnet&logoColor=A78BFA" />
+<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-050818?style=flat-square&logo=typescript&logoColor=3178C6" />
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-050818?style=flat-square&logo=javascript&logoColor=F7DF1E" />
+<img alt="Python" src="https://img.shields.io/badge/Python-050818?style=flat-square&logo=python&logoColor=3776AB" />
+<img alt="Rust" src="https://img.shields.io/badge/Rust-050818?style=flat-square&logo=rust&logoColor=FFFFFF" />
+<img alt="Java" src="https://img.shields.io/badge/Java-050818?style=flat-square&logo=openjdk&logoColor=ED8B00" />
+<img alt="Lua" src="https://img.shields.io/badge/Lua-050818?style=flat-square&logo=lua&logoColor=FFFFFF" />
 
 **Web et applications**<br>
-<img alt="Next.js" src="https://img.shields.io/badge/Next.js-050818?style=flat-square&logo=nextdotjs&logoColor=BFE6FF" />
-<img alt="React" src="https://img.shields.io/badge/React-050818?style=flat-square&logo=react&logoColor=BFE6FF" />
-<img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-050818?style=flat-square&logo=tailwindcss&logoColor=BFE6FF" />
-<img alt="Vite" src="https://img.shields.io/badge/Vite-050818?style=flat-square&logo=vite&logoColor=BFE6FF" />
-<img alt="Node.js" src="https://img.shields.io/badge/Node.js-050818?style=flat-square&logo=nodedotjs&logoColor=BFE6FF" />
-<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-050818?style=flat-square&logo=fastapi&logoColor=BFE6FF" />
-<img alt="Tauri" src="https://img.shields.io/badge/Tauri-050818?style=flat-square&logo=tauri&logoColor=BFE6FF" />
-<img alt="Electron" src="https://img.shields.io/badge/Electron-050818?style=flat-square&logo=electron&logoColor=BFE6FF" />
-<img alt="discord.js" src="https://img.shields.io/badge/discord.js-050818?style=flat-square&logo=discord&logoColor=BFE6FF" />
+<img alt="Next.js" src="https://img.shields.io/badge/Next.js-050818?style=flat-square&logo=nextdotjs&logoColor=FFFFFF" />
+<img alt="React" src="https://img.shields.io/badge/React-050818?style=flat-square&logo=react&logoColor=61DAFB" />
+<img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-050818?style=flat-square&logo=tailwindcss&logoColor=06B6D4" />
+<img alt="Vite" src="https://img.shields.io/badge/Vite-050818?style=flat-square&logo=vite&logoColor=646CFF" />
+<img alt="Node.js" src="https://img.shields.io/badge/Node.js-050818?style=flat-square&logo=nodedotjs&logoColor=5FA04E" />
+<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-050818?style=flat-square&logo=fastapi&logoColor=009688" />
+<img alt="Tauri" src="https://img.shields.io/badge/Tauri-050818?style=flat-square&logo=tauri&logoColor=24C8D8" />
+<img alt="Electron" src="https://img.shields.io/badge/Electron-050818?style=flat-square&logo=electron&logoColor=9FEAF9" />
+<img alt="discord.js" src="https://img.shields.io/badge/discord.js-050818?style=flat-square&logo=discord&logoColor=5865F2" />
 
 **IA**<br>
-<img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-050818?style=flat-square&logo=pytorch&logoColor=BFE6FF" />
-<img alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-050818?style=flat-square&logo=huggingface&logoColor=BFE6FF" />
+<img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-050818?style=flat-square&logo=pytorch&logoColor=EE4C2C" />
+<img alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-050818?style=flat-square&logo=huggingface&logoColor=FFD21E" />
 
 **Jeux et 3D**<br>
-<img alt="Nova-Life" src="https://img.shields.io/badge/Nova--Life-050818?style=flat-square&logo=steam&logoColor=BFE6FF" />
-<img alt="Unity et Harmony" src="https://img.shields.io/badge/Unity_·_Harmony-050818?style=flat-square&logo=unity&logoColor=BFE6FF" />
-<img alt="Unreal Engine" src="https://img.shields.io/badge/Unreal_Engine-050818?style=flat-square&logo=unrealengine&logoColor=BFE6FF" />
-<img alt="Blender" src="https://img.shields.io/badge/Blender-050818?style=flat-square&logo=blender&logoColor=BFE6FF" />
-<img alt="NeoForge" src="https://img.shields.io/badge/NeoForge-050818?style=flat-square&logo=openjdk&logoColor=BFE6FF" />
+<img alt="Nova-Life" src="https://img.shields.io/badge/Nova--Life-050818?style=flat-square&logo=steam&logoColor=FFFFFF" />
+<img alt="Unity et Harmony" src="https://img.shields.io/badge/Unity_·_Harmony-050818?style=flat-square&logo=unity&logoColor=FFFFFF" />
+<img alt="Unreal Engine" src="https://img.shields.io/badge/Unreal_Engine-050818?style=flat-square&logo=unrealengine&logoColor=FFFFFF" />
+<img alt="Blender" src="https://img.shields.io/badge/Blender-050818?style=flat-square&logo=blender&logoColor=E87D0D" />
+<img alt="NeoForge" src="https://img.shields.io/badge/NeoForge-050818?style=flat-square&logo=openjdk&logoColor=ED8B00" />
 
 **Données, serveurs et outils**<br>
-<img alt="SQLite" src="https://img.shields.io/badge/SQLite-050818?style=flat-square&logo=sqlite&logoColor=BFE6FF" />
-<img alt="MariaDB" src="https://img.shields.io/badge/MariaDB-050818?style=flat-square&logo=mariadb&logoColor=BFE6FF" />
-<img alt="Prisma" src="https://img.shields.io/badge/Prisma-050818?style=flat-square&logo=prisma&logoColor=BFE6FF" />
-<img alt="Docker" src="https://img.shields.io/badge/Docker-050818?style=flat-square&logo=docker&logoColor=BFE6FF" />
-<img alt="nginx" src="https://img.shields.io/badge/nginx-050818?style=flat-square&logo=nginx&logoColor=BFE6FF" />
-<img alt="Pterodactyl" src="https://img.shields.io/badge/Pterodactyl-050818?style=flat-square&logo=pterodactyl&logoColor=BFE6FF" />
-<img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-050818?style=flat-square&logo=cloudflare&logoColor=BFE6FF" />
-<img alt="Grafana" src="https://img.shields.io/badge/Grafana-050818?style=flat-square&logo=grafana&logoColor=BFE6FF" />
-<img alt="Linux" src="https://img.shields.io/badge/Linux-050818?style=flat-square&logo=linux&logoColor=BFE6FF" />
-<img alt="Git" src="https://img.shields.io/badge/Git-050818?style=flat-square&logo=git&logoColor=BFE6FF" />
-<img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry_Pi-050818?style=flat-square&logo=raspberrypi&logoColor=BFE6FF" />
+<img alt="SQLite" src="https://img.shields.io/badge/SQLite-050818?style=flat-square&logo=sqlite&logoColor=0F80CC" />
+<img alt="MariaDB" src="https://img.shields.io/badge/MariaDB-050818?style=flat-square&logo=mariadb&logoColor=C0765A" />
+<img alt="Prisma" src="https://img.shields.io/badge/Prisma-050818?style=flat-square&logo=prisma&logoColor=FFFFFF" />
+<img alt="Docker" src="https://img.shields.io/badge/Docker-050818?style=flat-square&logo=docker&logoColor=2496ED" />
+<img alt="nginx" src="https://img.shields.io/badge/nginx-050818?style=flat-square&logo=nginx&logoColor=009639" />
+<img alt="Pterodactyl" src="https://img.shields.io/badge/Pterodactyl-050818?style=flat-square&logo=pterodactyl&logoColor=4A90E2" />
+<img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-050818?style=flat-square&logo=cloudflare&logoColor=F38020" />
+<img alt="Grafana" src="https://img.shields.io/badge/Grafana-050818?style=flat-square&logo=grafana&logoColor=F46800" />
+<img alt="Linux" src="https://img.shields.io/badge/Linux-050818?style=flat-square&logo=linux&logoColor=FCC624" />
+<img alt="Git" src="https://img.shields.io/badge/Git-050818?style=flat-square&logo=git&logoColor=F05032" />
+<img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry_Pi-050818?style=flat-square&logo=raspberrypi&logoColor=A22846" />
 
 ## Me trouver
 
