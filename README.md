@@ -71,6 +71,7 @@ Mon plus gros projet : un serveur roleplay sur *Nova-Life*, avec jusqu'à 47 jou
 <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-050818?style=flat-square&logo=javascript&logoColor=F7DF1E" />
 <img alt="Python" src="https://img.shields.io/badge/Python-050818?style=flat-square&logo=python&logoColor=3776AB" />
 <img alt="Rust" src="https://img.shields.io/badge/Rust-050818?style=flat-square&logo=rust&logoColor=FFFFFF" />
+<img alt="C" src="https://img.shields.io/badge/C-050818?style=flat-square&logo=c&logoColor=A8B9CC" />
 <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-050818?style=flat-square&logo=cplusplus&logoColor=659AD2" />
 <img alt="Java" src="https://img.shields.io/badge/Java-050818?style=flat-square&logo=openjdk&logoColor=ED8B00" />
 <img alt="Lua" src="https://img.shields.io/badge/Lua-050818?style=flat-square&logo=lua&logoColor=FFFFFF" />
