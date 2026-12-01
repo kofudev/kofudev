@@ -37,7 +37,7 @@ Mon plus gros projet : un serveur roleplay sur *Nova-Life*, avec jusqu'à 47 jou
 
 - **WestForge** — un mod Minecraft (NeoForge, Java) pour un serveur western.
 - **Hosting Simulator** — un jeu de gestion sous Unreal Engine 5, en C++ : un ado de 18 ans passe d'un serveur pour ses amis à un vrai hébergeur. Modèles faits sous Blender.
-- **Imperium.io** et **Spawn Arena** — des jeux web, le second en 3D multijoueur.
+- **Spawn Arena** — un jeu web en 3D multijoueur.
 - **Scripts FiveM** — des ressources Lua pour serveurs FiveM (ESX ou autonomes) et une base de serveur complète.
 
 ## Outils et apps
