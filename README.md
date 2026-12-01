@@ -5,11 +5,11 @@
 ### Salut, moi c'est Kofu.
 
 Développeur français, à Clermont-Ferrand. Je fais vivre **Varelia RP**, un serveur roleplay sur *Nova-Life*,<br>
-j'entraîne **ARIA**, une IA qui tourne en local sans aucune API, et je fabrique des jeux, des mods et des outils Windows à côté.
+et je fabrique à côté des sites, des bots Discord, des jeux, des mods et des outils Windows.
 
-<sub>French developer. I run a Nova-Life roleplay server, train a fully local AI, and build games, mods and Windows tools.</sub>
+<sub>French developer. I run a Nova-Life roleplay server and build websites, Discord bots, games, mods and Windows tools.</sub>
 
-[varelia.fr](https://varelia.fr) &nbsp;·&nbsp; [rp.varelia.fr](https://rp.varelia.fr) &nbsp;·&nbsp; [ai.varelia.fr](https://ai.varelia.fr) &nbsp;·&nbsp; [Discord](https://discord.gg/w5HjMSM3XG)
+[varelia.fr](https://varelia.fr) &nbsp;·&nbsp; [rp.varelia.fr](https://rp.varelia.fr) &nbsp;·&nbsp; [Discord](https://discord.gg/w5HjMSM3XG)
 
 </div>
 
@@ -28,12 +28,11 @@ Mon plus gros projet : un serveur roleplay sur *Nova-Life*, avec jusqu'à 47 jou
 - **[NovaMesh](https://novamesh.varelia.fr)** — un éditeur visuel pour créer des plugins *Nova-Life* en reliant des blocs ; le C# se met à jour en direct et se compile en DLL.
 - **Kofu Console** — une console pour gérer un serveur *Nova-Life* (suivre le serveur et ses joueurs, être prévenu quand ça rame), pensée pour servir à d'autres serveurs que le mien.
 
-## IA
+## Sites et bots Discord
 
-- **[ARIA](https://ai.varelia.fr)** — un chatbot 100 % local. Le modèle est un Transformer écrit de zéro en PyTorch (tokenizer BPE, 113 M de paramètres), entraîné sur mon PC. Autour : calcul exact, code exécuté pour vérifier ses réponses, mémoire, recherche web, et une app de bureau Tauri. En ce moment, je le compare à l'affinage d'un petit modèle ouvert.
-- **[Duo](https://github.com/kofudev/duo)** — une app Windows qui fait travailler Codex et Claude Code sur le même projet : un seul prompt, on suit leur discussion, puis ils se partagent le travail et se relisent. <sub>[Site](https://duo.varelia.fr) · [Télécharger](https://github.com/kofudev/duo/releases/latest)</sub>
-- **Kofu Pilote** — une app pour piloter plusieurs IA à la fois : une IA cheffe découpe le travail, les autres codent, une autre relit, et rien de sensible ne part sans mon accord.
-- **AI Agent Studio** — un orchestrateur local d'agents spécialisés (design, front, back, sécurité, tests), chaque livrable relu par deux agents indépendants.
+- **Varelia Équipe** — le site et le bot Discord qui gèrent l'équipe de staff de Varelia RP, en TypeScript, avec Fastify, React et discord.js.
+- **[Orizon Esport](https://orizonesport.vercel.app)** — le site d'une équipe esport française (Rocket League, Fortnite), avec un espace membre pour les joueurs et le staff.
+- **Bots Discord** — TASHKY (modération, tickets, panel web), un bot communautaire multilingue pour Grow a Bee Garden, et un bot multifonction en discord.js (modération, jeux, économie, niveaux).
 
 ## Jeux et mods
 
@@ -41,12 +40,15 @@ Mon plus gros projet : un serveur roleplay sur *Nova-Life*, avec jusqu'à 47 jou
 - **Hosting Simulator** — un jeu de gestion sous Unreal Engine 5, en C++ : un ado de 18 ans passe d'un serveur pour ses amis à un vrai hébergeur. Modèles faits sous Blender.
 - **PostApo** — un plugin *Nova-Life* pour monter un serveur post-apocalyptique.
 - **Imperium.io** et **Spawn Arena** — des jeux web, le second en 3D multijoueur.
+- **Scripts FiveM** — des ressources Lua pour serveurs FiveM (ESX ou autonomes) et une base de serveur complète.
 
 ## Outils et apps
 
+- **[Duo](https://github.com/kofudev/duo)** — une app Windows qui fait travailler Codex et Claude Code sur le même projet : un seul prompt, on suit leur discussion, puis ils se partagent le travail et se relisent. <sub>[Site](https://duo.varelia.fr) · [Télécharger](https://github.com/kofudev/duo/releases/latest)</sub>
 - **[TRACE](https://trace.varelia.fr)** — comprendre son temps sur son PC : mesure locale, sauvegarde chiffrée de bout en bout. En Rust.
 - **Liseré** — une barre du haut pour Windows 11, en Rust : îlot d'activité, lanceur, commandes rapides.
 - **CustomWindows** — un environnement Windows 11 réglé au millimètre, et réversible.
+- **Focus** — une app de bureau pour rester concentré : minuteur, notes, tâches et blocage d'applications.
 - **[Valcademy](https://valcademy.varelia.fr)** — des cours de programmation gratuits en français, avec du vrai code exécuté dans le navigateur.
 - **[Varelia](https://varelia.fr)** — le studio qui regroupe tout ça : [applications](https://app.varelia.fr), [bots Discord](https://bots.varelia.fr) et [état des services](https://status.varelia.fr).
 
@@ -59,8 +61,7 @@ Mon plus gros projet : un serveur roleplay sur *Nova-Life*, avec jusqu'à 47 jou
 ## En ce moment
 
 - l'événement de Noël sur **Varelia RP** et la chasse au lag ;
-- **ARIA** : de meilleures réponses, et la comparaison avec un modèle ouvert affiné ;
-- **Kofu Pilote**, pour faire travailler mes IA ensemble ;
+- de nouveaux systèmes en jeu, pensés pour que les joueurs puissent tout faire sans sortir du jeu ;
 - **Hosting Simulator** : la première boucle de jeu et une interface cartoon.
 
 ## Ma stack
