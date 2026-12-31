@@ -7,7 +7,7 @@
 Développeur à Clermont-Ferrand. Je fais des serveurs de jeu, des sites, des bots et des applis.<br>
 <sub>French developer. I build game servers, websites, bots and apps.</sub>
 
-<a href="https://rp.varelia.fr"><img src="assets/varelia-rp.svg" alt="Varelia RP : mon serveur roleplay sur Nova-Life, jusqu'à 47 joueurs en même temps" width="100%" /></a>
+<a href="https://rp.varelia.fr"><img src="assets/varelia-rp.svg" alt="Varelia RP : mon serveur roleplay sur Nova-Life, jusqu'à 80 joueurs en même temps" width="100%" /></a>
 
 <a href="https://modly.varelia.fr"><img src="assets/modly.svg" alt="Modly : plugins, mappings et flocages Nova-Life, faits par les joueurs" width="400" /></a>
 <a href="https://os.rp.varelia.fr/pc"><img src="assets/varelia-os.svg" alt="Varelia OS : le PC et le téléphone de mon serveur roleplay" width="400" /></a>
