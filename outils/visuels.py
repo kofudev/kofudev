@@ -1,13 +1,14 @@
 """Fabrique les images SVG du README (dossier assets/).
 
-    pip install fonttools brotli uharfbuzz
+    pip install fonttools brotli uharfbuzz pillow
     python outils/visuels.py
 
 GitHub n'exécute aucun script et ne charge aucune ressource externe dans un SVG :
-les photos sont donc intégrées, et les textes convertis en tracés (police Archivo).
+les photos sont donc intégrées, et les textes convertis en tracés (polices Alegreya SC et Archivo).
 """
 import base64
 import io
+import random
 import re
 from pathlib import Path
 
@@ -16,16 +17,19 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
+from PIL import Image
 
 ICI = Path(__file__).parent
 SRC = ICI / "sources"
 SORTIE = ICI.parent / "assets"
-NUIT = "#0C1A4A"
+NOIR, ROSE, GRIS = "#08080A", "#FFD9E2", "#B9B9C2"
 
 
 class Police:
-    def __init__(self, fichier, graisse, largeur):
-        f = instantiateVariableFont(TTFont(SRC / fichier), {"wght": graisse, "wdth": largeur})
+    def __init__(self, fichier, **axes):
+        f = TTFont(SRC / fichier)
+        if axes:
+            f = instantiateVariableFont(f, axes)
         f.flavor = None
         tampon = io.BytesIO()
         f.save(tampon)
@@ -54,12 +58,17 @@ class Police:
         return f'<path fill="{couleur}" {extra} d="{plume.getCommands()}"/>'
 
 
-TITRE = Police("archivo-latin-wdth-italic.woff2", 850, 125)
-TEXTE = Police("archivo-latin-wdth-normal.woff2", 560, 100)
+TITRE = Police("alegreya-sc-bold.ttf")
+TEXTE = Police("archivo-latin-wdth-normal.woff2", wght=560, wdth=100)
 
 
-def image(nom):
-    return "data:image/webp;base64," + base64.b64encode((SRC / nom).read_bytes()).decode()
+def image(nom, gris=True):
+    octets = (SRC / nom).read_bytes()
+    if gris:
+        tampon = io.BytesIO()
+        Image.open(io.BytesIO(octets)).convert("L").save(tampon, "WEBP", quality=80)
+        octets = tampon.getvalue()
+    return "data:image/webp;base64," + base64.b64encode(octets).decode()
 
 
 def fleche(x, y, couleur="#fff", t=20):
@@ -77,62 +86,108 @@ def svg(nom, w, h, titre, corps, style="", rayon=22, defs=""):
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h + bas}" width="{w}" height="{h + bas}" role="img">'
         f"<title>{titre}</title>{style}"
         f'<defs><clipPath id="cadre"><rect width="{w}" height="{h}" rx="{rayon}"/></clipPath>{defs}</defs>'
-        f'<g clip-path="url(#cadre)">{corps}</g></svg>\n', encoding="utf-8", newline="\n")
+        f'<g clip-path="url(#cadre)">{corps}</g>'
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rayon - 1}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/></svg>\n', encoding="utf-8", newline="\n")
     print(f"{nom:20} {(SORTIE / nom).stat().st_size / 1024:6.0f} Ko")
 
 
-def voile(couleur, debut=.35):
-    return (f'<linearGradient id="voile" x2="0" y2="1"><stop offset="{debut}" stop-color="{couleur}" stop-opacity="0"/>'
-            f'<stop offset=".8" stop-color="{couleur}" stop-opacity=".88"/>'
-            f'<stop offset="1" stop-color="{couleur}" stop-opacity=".96"/></linearGradient>')
+VOILE = (f'<linearGradient id="voile" x2="0" y2="1"><stop offset=".3" stop-color="{NOIR}" stop-opacity="0"/>'
+         f'<stop offset=".8" stop-color="{NOIR}" stop-opacity=".9"/><stop offset="1" stop-color="{NOIR}"/></linearGradient>')
+HALO = ('<radialGradient id="halo"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".16"/>'
+        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+SCINTILLE = ("@keyframes e{50%{opacity:.25}}.e{animation:e 4s ease-in-out infinite}"
+             ".e1{animation-duration:5.5s;animation-delay:-2s}.e2{animation-duration:7s;animation-delay:-4s}")
 
 
-# --- En-tête : le contour de KOFU se trace, se remplit, puis s'éteint en boucle ---
+def ciel(graine, w, h, perles, etoiles, vide):
+    """Perles noires à halo blanc et étoiles à quatre branches, comme sur le profil Discord.
+
+    vide : zone (x0, y0, x1, y1) sans perle, pour ne pas tacher le texte.
+    """
+    r, out = random.Random(graine), ""
+    for i in range(perles):
+        x, y, t = r.uniform(10, w - 10), r.uniform(10, h - 10), r.uniform(1.6, 4.6)
+        if vide[0] < x < vide[2] and vide[1] < y < vide[3]:
+            continue
+        out += (f'<g class="e e{i % 3}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{t * 4.5:.1f}" fill="url(#halo)"/>'
+                f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{t:.1f}"/></g>')
+    for i, (x, y, t) in enumerate(etoiles):
+        c = t * .09
+        out += (f'<g class="e e{i % 3}" transform="translate({x} {y})"><circle r="{t * .9:.0f}" fill="url(#halo)"/>'
+                f'<path fill="#fff" d="M0-{t}Q{c:.1f}-{c:.1f} {t * .75:.1f} 0Q{c:.1f} {c:.1f} 0 {t}Q-{c:.1f} {c:.1f}-{t * .75:.1f} 0Q-{c:.1f}-{c:.1f} 0-{t}Z"/></g>')
+    return out
+
+
+AILE = ('<path d="M2 0C8-26 34-50 58-46C64-28 48-4 4 6Z"/><path d="M3 6C24 0 44 10 42 26C40 34 34 34 32 46C22 40 8 26 2 10Z"/>'
+        '<path fill="none" stroke-width="1" d="M4 2L52-40M4 3L56-24M5 4L44-6M4 7L38 20M4 9L30 38"/>')
+
+
+def papillon(x, y, taille, angle, n):
+    ailes = f'<g class="b b{n % 3}">{AILE}</g><g transform="scale(-1 1)"><g class="b b{n % 3}">{AILE}</g></g>'
+    return (f'<g transform="translate({x} {y}) rotate({angle}) scale({taille})"><circle r="70" fill="url(#halo)" opacity=".5"/>'
+            f'<g fill="url(#aile)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round">{ailes}'
+            '<path d="M0-12Q3 4 0 24Q-3 4 0-12Z"/><path fill="none" d="M0-12Q4-24 12-30M0-12Q-4-24-12-30"/></g></g>')
+
+
+# --- En-tête : la bannière et le pseudo du profil Discord ------------------------
+# Lettres dessinées à la main, ligne de base à 0.
+PSEUDO = [
+    "M0-122L30-154V-54L62-98L80-95L50-58L88-10L98 0H68L30-46V0H0Z",
+    "M140-102C170-102 189-82 189-51C189-18 168 4 138 4C108 4 90-17 90-47C90-80 110-102 140-102Z"
+    "M137-90C122-90 117-72 117-52C117-26 126-8 142-8C157-8 162-26 162-46C162-72 153-90 137-90Z",
+    "M206-98C206-140 222-160 250-160C268-160 281-149 280-130L262-116C263-134 257-147 247-147C235-147 231-130 231-98H270L262-84H231V-8"
+    "C231 14 216 24 197 40C204 22 206 8 206-10V-84H190L197-98Z",
+    "M280-97L306-102V-34C306-17 313-10 324-10C334-10 341-15 346-22V-97L372-102V-14L380 0H348L346-10C337-1 326 4 314 4C292 4 280-9 280-32Z",
+]
+COEUR = "M480-14C445-43 426-64 426-88C426-107 438-117 452-117C466-117 476-107 480-94C484-107 494-117 508-117C522-117 534-107 534-88C534-64 515-43 480-14Z"
+
+
 def entete():
-    duree, x, lettres, style = 9, 116, "", ""
-    for i, (c, avance) in enumerate(zip("KOFU", (190, 200, 165, 0))):
-        lettres += TITRE.tracer(c, x, 233, 210, extra=f'class="l l{i}" pathLength="100"')
-        x += avance
-        style += f".l{i}{{animation-delay:{i * .22:.2f}s}}"
+    lettres = "".join(f'<path class="l l{i}" pathLength="100" d="{d}"/>' for i, d in enumerate(PSEUDO))
     style = ("@keyframes l{0%{stroke-dashoffset:100;fill-opacity:.12;stroke-opacity:1}"
-             "22%{stroke-dashoffset:0;fill-opacity:.12}32%,86%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:1}"
-             "94%,to{stroke-dashoffset:0;fill-opacity:.12;stroke-opacity:0}}"
-             f".l{{stroke-dasharray:100;animation:l {duree}s ease-in-out infinite backwards}}" + style)
-    svg("kofu.svg", 1000, 320, "Kofu",
-        '<rect width="1000" height="320" fill="#050818"/><rect width="1000" height="320" fill="url(#lueur)"/>'
-        f'<g stroke="#fff" stroke-width="2.5">{lettres}</g>', style,
-        defs='<radialGradient id="lueur" cx=".5" cy="1.1" r=".75"><stop stop-color="#1D5CFF" stop-opacity=".55"/>'
-             '<stop offset="1" stop-color="#1D5CFF" stop-opacity="0"/></radialGradient>')
+             "20%{stroke-dashoffset:0;fill-opacity:.12}30%,90%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:1}"
+             "97%,to{stroke-dashoffset:0;fill-opacity:.12;stroke-opacity:0}}"
+             ".l{stroke-dasharray:100;animation:l 10s ease-in-out infinite backwards}"
+             + "".join(f".l{i}{{animation-delay:{i * .22:.2f}s}}" for i in range(4))
+             + "@keyframes h{50%{transform:scale(1.1)}}.h{transform-origin:480px -66px;animation:h 1.8s ease-in-out infinite}"
+             "@keyframes b{50%{transform:scaleX(.45)}}.b{animation:b 2.6s ease-in-out infinite}"
+             ".b1{animation-duration:3.4s}.b2{animation-duration:2.1s}.anime{visibility:visible}" + SCINTILLE)
+    svg("kofu.svg", 1000, 460, "kofu", f'<rect width="1000" height="460" fill="{NOIR}"/>'
+        f'<image href="{image("yeux.webp")}" width="1000" height="354"/>'
+        f'<image class="anime" visibility="hidden" href="{image("yeux-anime.webp", gris=False)}" width="1000" height="354"/>'
+        '<rect width="1000" height="460" fill="url(#fondu)"/>'
+        + ciel("kofu", 1000, 460, 34, [(150, 330, 30), (812, 372, 38), (905, 300, 16), (62, 418, 15), (690, 424, 14)], (0, 0, 1000, 260))
+        + papillon(160, 394, .95, -24, 0) + papillon(84, 296, .5, 18, 1) + papillon(868, 412, .6, 28, 2) + papillon(930, 344, .36, -14, 1)
+        + '<ellipse cx="500" cy="345" rx="360" ry="110" fill="url(#ombre)"/>'
+        f'<g transform="translate(226 392) scale(1.03)" fill="{ROSE}" stroke="{ROSE}" stroke-width="1.6" stroke-linejoin="round">{lettres}'
+        f'<path class="h" fill="none" stroke-width="12" d="{COEUR}"/></g>',
+        style, defs=HALO +
+        f'<linearGradient id="fondu" x2="0" y2="1"><stop offset=".28" stop-color="{NOIR}" stop-opacity="0"/><stop offset=".66" stop-color="{NOIR}" stop-opacity=".94"/><stop offset=".77" stop-color="{NOIR}"/></linearGradient>'
+        f'<radialGradient id="ombre"><stop offset=".3" stop-color="{NOIR}" stop-opacity=".85"/><stop offset="1" stop-color="{NOIR}" stop-opacity="0"/></radialGradient>'
+        '<linearGradient id="aile" x2="1" y2="1"><stop stop-color="#77777F"/><stop offset=".6" stop-color="#17171B"/></linearGradient>')
 
 
-# --- Varelia RP : le V du serveur s'allume ------------------------------------
+# --- Cartes de projet -------------------------------------------------------------
 def varelia():
     svg("varelia-rp.svg", 1000, 460, "Varelia RP",
+        f'<rect width="1000" height="460" fill="{NOIR}"/>'
         f'<image href="{image("varelia-rp.webp")}" x="180" y="-32" width="960" height="540"/>'
         '<rect width="1000" height="460" fill="url(#cote)"/>'
-        '<ellipse class="v" cx="668" cy="190" rx="250" ry="200" fill="url(#lueur)" opacity=".4"/>'
-        + TITRE.tracer("Varelia", 48, 214, 84) + TITRE.tracer("RP", 48, 296, 84, "#06DFFF")
-        + TEXTE.tracer("Serveur RP sur Nova-Life", 50, 350, 25)
-        + TEXTE.tracer("Record : 80 joueurs connectés", 50, 384, 25, "#B9C9F5")
-        + fleche(932, 64, t=24),
-        style="@keyframes v{50%{opacity:1}}.v{animation:v 6s ease-in-out infinite}",
-        defs='<linearGradient id="cote"><stop offset=".18" stop-color="#02071C"/>'
-             '<stop offset=".62" stop-color="#02071C" stop-opacity="0"/></linearGradient>'
-             '<radialGradient id="lueur"><stop stop-color="#1D5CFF" stop-opacity=".6"/>'
-             '<stop offset="1" stop-color="#1D5CFF" stop-opacity="0"/></radialGradient>')
+        '<ellipse class="v" cx="668" cy="190" rx="250" ry="200" fill="url(#halo)" opacity=".35"/>'
+        + ciel("varelia", 1000, 460, 26, [(430, 96, 30), (560, 380, 18), (90, 80, 16), (880, 250, 20)], (30, 215, 590, 420))
+        + TITRE.tracer("Varelia RP", 48, 312, 104, ROSE)
+        + TEXTE.tracer("Serveur RP sur Nova-Life", 51, 360, 26)
+        + TEXTE.tracer("Record : 80 joueurs connectés", 51, 396, 26, GRIS) + fleche(932, 64, t=24),
+        "@keyframes v{50%{opacity:.7}}.v{animation:v 6s ease-in-out infinite}" + SCINTILLE,
+        defs=HALO + f'<linearGradient id="cote"><stop offset=".18" stop-color="{NOIR}"/>'
+                    f'<stop offset=".68" stop-color="{NOIR}" stop-opacity="0"/></linearGradient>')
 
 
-# --- Cartes de projet ---------------------------------------------------------
-def legende(titre, texte, encre="#fff", doux="#E3E6EE"):
-    return (TITRE.tracer(titre, 32, 332, 45, encre) + TEXTE.tracer(texte, 33, 369, 25, doux)
-            + fleche(546, 52, encre))
-
-
-def carte_photo(nom, source, titre, texte, fond, plus="", style="", classe=""):
-    svg(nom, 600, 400, titre,
-        f'<rect width="600" height="400" fill="{fond}"/>'
-        f'<image class="{classe}" href="{image(source)}" width="600" height="400"/>{plus}'
-        f'<rect width="600" height="400" fill="url(#voile)"/>{legende(titre, texte)}', style, defs=voile(fond))
+def carte(nom, titre, texte, dessin, etoiles):
+    svg(nom, 600, 400, titre, f'<rect width="600" height="400" fill="{NOIR}"/>{dessin}'
+        '<rect width="600" height="400" fill="url(#voile)"/>' + ciel(titre, 600, 400, 14, etoiles, (20, 270, 460, 390))
+        + TITRE.tracer(titre, 32, 334, 60, ROSE) + TEXTE.tracer(texte, 34, 370, 25, "#E6E6EA") + fleche(546, 52),
+        SCINTILLE, defs=HALO + VOILE)
 
 
 # Logo de Modly.
@@ -142,17 +197,17 @@ MODLY = ("M8.2 4H11.2Q12.2 4 12.7 4.9L16 10.6L19.3 4.9Q19.8 4 20.8 4H28Q30 4 30 
 
 
 def cartes():
-    zoom = "@keyframes z{to{transform:scale(1.07)}}.z{transform-origin:300px 200px;animation:z 14s ease-in-out infinite alternate}"
-    carte_photo("modly.svg", "modly.webp", "Modly", "Plugins et mappings Nova-Life", "#0C1A3A",
-                f'<path transform="translate(27 22) scale(2.5)" fill="#fff" fill-rule="evenodd" d="{MODLY}"/>', zoom, "z")
-    carte_photo("novamesh.svg", "novamesh.webp", "NovaMesh", "Créer un plugin C# avec des blocs", "#15151C")
-    carte_photo("valcademy.svg", "valcademy.webp", "Valcademy", "Cours de code gratuits", "#0B0B0D")
+    def photo(source):
+        return f'<image href="{image(source)}" width="600" height="400"/>'
 
+    carte("modly.svg", "Modly", "Plugins et mappings Nova-Life",
+          photo("modly.webp") + f'<path transform="translate(27 22) scale(2.5)" fill="#fff" fill-rule="evenodd" d="{MODLY}"/>',
+          [(470, 290, 24), (150, 150, 14)])
+    carte("novamesh.svg", "NovaMesh", "Créer un plugin C# avec des blocs", photo("novamesh.webp"), [(110, 250, 22), (500, 330, 16)])
+    carte("valcademy.svg", "Valcademy", "Cours de code gratuits", photo("valcademy.webp"), [(90, 70, 22), (520, 300, 18)])
     trace = re.search(r"<path[\s\S]*</svg>", (SRC / "trace.svg").read_text("utf-8"))[0].replace("</svg>", "")
-    svg("trace.svg", 600, 400, "TRACE",
-        '<rect width="600" height="400" fill="#F6F1E9"/>'
-        f'<g transform="translate(196 38) scale(.332)" fill="#F47B50" fill-rule="evenodd">{trace}</g>'
-        + legende("TRACE", "Suivi du temps passé sur le PC", "#1D1A1F", "#5A5358"))
+    carte("trace.svg", "TRACE", "Suivi du temps passé sur le PC",
+          f'<g transform="translate(196 38) scale(.332)" fill="#fff" fill-rule="evenodd">{trace}</g>', [(120, 130, 26), (490, 210, 18)])
 
 
 # --- Technos ------------------------------------------------------------------
@@ -163,13 +218,13 @@ STACK = [
 
 
 def technos():
-    corps = f'<rect width="1000" height="180" fill="{NUIT}"/>'
+    corps = f'<rect width="1000" height="180" fill="{NOIR}"/>' + ciel("technos", 1000, 180, 16, [(30, 36, 14), (968, 142, 16)], (40, 24, 960, 156))
     for i, (fichier, nom) in enumerate(STACK):
         cx, y = 90 + i * 117.2, 48
         d = re.search(r'<path d="([^"]+)"', (SRC / "logos" / f"{fichier}.svg").read_text("utf-8"))[1]
         corps += f'<path fill="#fff" transform="translate({cx - 26:.1f} {y}) scale(2.17)" d="{d}"/>'
-        corps += TEXTE.tracer(nom, cx, y + 84, 20, "#C9DAFF", "milieu")
-    svg("technos.svg", 1000, 180, "Technos", corps)
+        corps += TEXTE.tracer(nom, cx, y + 84, 20, GRIS, "milieu")
+    svg("technos.svg", 1000, 180, "Technos", corps, SCINTILLE, defs=HALO)
 
 
 # --- Contact ------------------------------------------------------------------
@@ -179,9 +234,9 @@ def contacts():
         ("mail.svg", "Mail", "Pour un projet"),
         ("mot.svg", "Message", "Sans inscription"),
     ):
-        svg(nom, 400, 150, titre, f'<rect width="400" height="150" fill="{NUIT}"/>'
-            + TITRE.tracer(titre, 28, 78, 40) + TEXTE.tracer(texte, 29, 114, 24, "#C9DAFF")
-            + fleche(344, 50))
+        svg(nom, 400, 150, titre, f'<rect width="400" height="150" fill="{NOIR}"/>' + ciel(titre, 400, 150, 7, [(300, 100, 18)], (0, 24, 270, 135))
+            + TITRE.tracer(titre, 28, 80, 50, ROSE) + TEXTE.tracer(texte, 30, 116, 24, "#E6E6EA")
+            + fleche(344, 50), SCINTILLE, defs=HALO)
 
 
 if __name__ == "__main__":

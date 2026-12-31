@@ -2,11 +2,19 @@
 
 <a href="https://varelia.fr"><img src="assets/kofu.svg" alt="Kofu" width="100%" /></a>
 
-### Salut, moi c'est Kofu.
+── ୨୧ ──
 
-Je suis développeur à Clermont-Ferrand. Je fais surtout des serveurs de jeu, des sites et des bots Discord.
+**kofu — Full-Stack Developer**
 
-I'm a French developer. I mostly make game servers, websites and Discord bots.
+Founder · Varelia Studio ♡<br>
+Owner · Varelia RP<br>
+Team Member · FreshPerf
+
+Web • Software • Game Development
+
+↳ [xbio.thimdev.fr/kofu](https://xbio.thimdev.fr/kofu)
+
+── ୨୧ ──
 
 <a href="https://rp.varelia.fr"><img src="assets/varelia-rp.svg" alt="Varelia RP : serveur RP sur Nova-Life, record de 80 joueurs connectés" width="100%" /></a>
 
@@ -15,11 +23,7 @@ I'm a French developer. I mostly make game servers, websites and Discord bots.
 <a href="https://valcademy.varelia.fr"><img src="assets/valcademy.svg" alt="Valcademy : cours de code gratuits" width="400" /></a>
 <a href="https://trace.varelia.fr"><img src="assets/trace.svg" alt="TRACE : suivi du temps passé sur le PC" width="400" /></a>
 
-</div>
-
 Côté Minecraft, je développe le mod et le bot Discord de **WestForge**, un serveur western.
-
-<div align="center">
 
 <p><img src="assets/technos.svg" alt="Technos : C#, TypeScript, JavaScript, Python, React, Next.js, Node.js, Docker" width="100%" /></p>
 
