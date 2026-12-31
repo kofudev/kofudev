@@ -3,6 +3,8 @@
     pip install fonttools brotli uharfbuzz pillow
     python outils/visuels.py
 
+Les papillons viennent de outils/papillons.py.
+
 GitHub n'exécute aucun script et ne charge aucune ressource externe dans un SVG :
 les photos sont donc intégrées, et les textes convertis en tracés (polices Alegreya SC et Archivo).
 """
@@ -112,21 +114,25 @@ def ciel(graine, w, h, perles, etoiles, vide):
         out += (f'<g class="e e{i % 3}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{t * 4.5:.1f}" fill="url(#halo)"/>'
                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{t:.1f}"/></g>')
     for i, (x, y, t) in enumerate(etoiles):
-        c = t * .09
-        out += (f'<g class="e e{i % 3}" transform="translate({x} {y})"><circle r="{t * .9:.0f}" fill="url(#halo)"/>'
-                f'<path fill="#fff" d="M0-{t}Q{c:.1f}-{c:.1f} {t * .75:.1f} 0Q{c:.1f} {c:.1f} 0 {t}Q-{c:.1f} {c:.1f}-{t * .75:.1f} 0Q-{c:.1f}-{c:.1f} 0-{t}Z"/></g>')
+        c = t * .05
+        out += (f'<g class="e e{i % 3}" transform="translate({x} {y})"><circle r="{t * .8:.0f}" fill="url(#halo)"/><circle r="{t * .4:.0f}" fill="url(#halo)"/>'
+                f'<path stroke="#fff" stroke-width="2.4" paint-order="stroke" d="M0-{t}Q{c:.1f}-{c:.1f} {t * .8:.1f} 0Q{c:.1f} {c:.1f} 0 {t}Q-{c:.1f} {c:.1f}-{t * .8:.1f} 0Q-{c:.1f}-{c:.1f} 0-{t}Z"/></g>')
     return out
 
 
-AILE = ('<path d="M2 0C8-26 34-50 58-46C64-28 48-4 4 6Z"/><path d="M3 6C24 0 44 10 42 26C40 34 34 34 32 46C22 40 8 26 2 10Z"/>'
-        '<path fill="none" stroke-width="1" d="M4 2L52-40M4 3L56-24M5 4L44-6M4 7L38 20M4 9L30 38"/>')
+VOL = ".anime{visibility:visible}.fixe{visibility:hidden}"
 
 
-def papillon(x, y, taille, angle, n):
-    ailes = f'<g class="b b{n % 3}">{AILE}</g><g transform="scale(-1 1)"><g class="b b{n % 3}">{AILE}</g></g>'
-    return (f'<g transform="translate({x} {y}) rotate({angle}) scale({taille})"><circle r="70" fill="url(#halo)" opacity=".5"/>'
-            f'<g fill="url(#aile)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round">{ailes}'
-            '<path d="M0-12Q3 4 0 24Q-3 4 0-12Z"/><path fill="none" d="M0-12Q4-24 12-30M0-12Q-4-24-12-30"/></g></g>')
+def papillons(*noms):
+    """Définitions ; l'image fixe remplace l'animation si le visiteur réduit les mouvements."""
+    cadre = 'x="-50" y="-50" width="100" height="100"'
+    return "".join(f'<g id="{n}"><image class="fixe" href="{image(f"papillon-{n}.webp", gris=False)}" {cadre}/>'
+                   f'<image class="anime" visibility="hidden" href="{image(f"papillon-{n}-anime.webp", gris=False)}" {cadre}/></g>' for n in noms)
+
+
+def papillon(nom, x, y, t, miroir=1, trajet=""):
+    return (f'<g class="{trajet}"><use href="#{nom}" '
+            f'transform="translate({x} {y}) scale({miroir * t / 100} {t / 100})"/></g>')
 
 
 # --- En-tête : la bannière et le pseudo du profil Discord ------------------------
@@ -150,21 +156,26 @@ def entete():
              ".l{stroke-dasharray:100;animation:l 10s ease-in-out infinite backwards}"
              + "".join(f".l{i}{{animation-delay:{i * .22:.2f}s}}" for i in range(4))
              + "@keyframes h{50%{transform:scale(1.1)}}.h{transform-origin:480px -66px;animation:h 1.8s ease-in-out infinite}"
-             "@keyframes b{50%{transform:scaleX(.45)}}.b{animation:b 2.6s ease-in-out infinite}"
-             ".b1{animation-duration:3.4s}.b2{animation-duration:2.1s}.anime{visibility:visible}" + SCINTILLE)
+             # Un papillon traverse le visage en montant, l'autre voltige sur place.
+             "@keyframes v{0%{transform:translate(170px,230px);opacity:0}8%{opacity:1}25%{transform:translate(20px,95px)}"
+             "42%{transform:translate(-150px,120px)}60%{transform:translate(-330px,10px)}78%{transform:translate(-470px,-40px);opacity:1}"
+             "92%,to{transform:translate(-640px,-150px);opacity:0}}.v{animation:v 13s ease-in-out infinite}"
+             "@keyframes w{25%{transform:translate(16px,-20px)}50%{transform:translate(-8px,-34px)}75%{transform:translate(-20px,-10px)}}"
+             ".w{animation:w 7s ease-in-out infinite}.w1{animation-duration:5.4s;animation-delay:-2s}.w2{animation-duration:8.6s;animation-delay:-5s}" + VOL + SCINTILLE)
     svg("kofu.svg", 1000, 460, "kofu", f'<rect width="1000" height="460" fill="{NOIR}"/>'
         f'<image href="{image("yeux.webp")}" width="1000" height="354"/>'
         f'<image class="anime" visibility="hidden" href="{image("yeux-anime.webp", gris=False)}" width="1000" height="354"/>'
         '<rect width="1000" height="460" fill="url(#fondu)"/>'
-        + ciel("kofu", 1000, 460, 34, [(150, 330, 30), (812, 372, 38), (905, 300, 16), (62, 418, 15), (690, 424, 14)], (0, 0, 1000, 260))
-        + papillon(160, 394, .95, -24, 0) + papillon(84, 296, .5, 18, 1) + papillon(868, 412, .6, 28, 2) + papillon(930, 344, .36, -14, 1)
+        + ciel("kofu", 1000, 460, 34, [(822, 362, 34), (905, 300, 16), (196, 428, 15), (640, 430, 14)], (0, 0, 1000, 260))
         + '<ellipse cx="500" cy="345" rx="360" ry="110" fill="url(#ombre)"/>'
         f'<g transform="translate(226 392) scale(1.03)" fill="{ROSE}" stroke="{ROSE}" stroke-width="1.6" stroke-linejoin="round">{lettres}'
-        f'<path class="h" fill="none" stroke-width="12" d="{COEUR}"/></g>',
-        style, defs=HALO +
+        f'<path class="h" fill="none" stroke-width="12" d="{COEUR}"/></g>'
+        + papillon("pose", 134, 318, 290) + papillon("loin", 906, 384, 130, trajet="w")
+        + papillon("vol", 752, 418, 74, trajet="w w1") + papillon("loin", 52, 420, 66, -1, trajet="w w2")
+        + papillon("vol", 958, 306, 84, -1, trajet="w w1") + papillon("vol", 800, 170, 160, trajet="v"),
+        style, defs=HALO + papillons("pose", "vol", "loin") +
         f'<linearGradient id="fondu" x2="0" y2="1"><stop offset=".28" stop-color="{NOIR}" stop-opacity="0"/><stop offset=".66" stop-color="{NOIR}" stop-opacity=".94"/><stop offset=".77" stop-color="{NOIR}"/></linearGradient>'
-        f'<radialGradient id="ombre"><stop offset=".3" stop-color="{NOIR}" stop-opacity=".85"/><stop offset="1" stop-color="{NOIR}" stop-opacity="0"/></radialGradient>'
-        '<linearGradient id="aile" x2="1" y2="1"><stop stop-color="#77777F"/><stop offset=".6" stop-color="#17171B"/></linearGradient>')
+        f'<radialGradient id="ombre"><stop offset=".3" stop-color="{NOIR}" stop-opacity=".85"/><stop offset="1" stop-color="{NOIR}" stop-opacity="0"/></radialGradient>')
 
 
 # --- Cartes de projet -------------------------------------------------------------
@@ -177,15 +188,16 @@ def varelia():
         + ciel("varelia", 1000, 460, 26, [(430, 96, 30), (560, 380, 18), (90, 80, 16), (880, 250, 20)], (30, 215, 590, 420))
         + TITRE.tracer("Varelia RP", 48, 312, 104, ROSE)
         + TEXTE.tracer("Serveur RP sur Nova-Life", 51, 360, 26)
-        + TEXTE.tracer("Record : 80 joueurs connectés", 51, 396, 26, GRIS) + fleche(932, 64, t=24),
-        "@keyframes v{50%{opacity:.7}}.v{animation:v 6s ease-in-out infinite}" + SCINTILLE,
-        defs=HALO + f'<linearGradient id="cote"><stop offset=".18" stop-color="{NOIR}"/>'
+        + TEXTE.tracer("Record : 80 joueurs connectés", 51, 396, 26, GRIS) + fleche(932, 64, t=24)
+        + papillon("loin", 782, 150, 150),
+        "@keyframes v{50%{opacity:.7}}.v{animation:v 6s ease-in-out infinite}" + VOL + SCINTILLE,
+        defs=HALO + papillons("loin") + f'<linearGradient id="cote"><stop offset=".18" stop-color="{NOIR}"/>'
                     f'<stop offset=".68" stop-color="{NOIR}" stop-opacity="0"/></linearGradient>')
 
 
-def carte(nom, titre, texte, dessin, etoiles):
+def carte(nom, titre, texte, dessin, etoiles, vide=(20, 270, 460, 390)):
     svg(nom, 600, 400, titre, f'<rect width="600" height="400" fill="{NOIR}"/>{dessin}'
-        '<rect width="600" height="400" fill="url(#voile)"/>' + ciel(titre, 600, 400, 14, etoiles, (20, 270, 460, 390))
+        '<rect width="600" height="400" fill="url(#voile)"/>' + ciel(titre, 600, 400, 14, etoiles, vide)
         + TITRE.tracer(titre, 32, 334, 60, ROSE) + TEXTE.tracer(texte, 34, 370, 25, "#E6E6EA") + fleche(546, 52),
         SCINTILLE, defs=HALO + VOILE)
 
@@ -207,7 +219,7 @@ def cartes():
     carte("valcademy.svg", "Valcademy", "Cours de code gratuits", photo("valcademy.webp"), [(90, 70, 22), (520, 300, 18)])
     trace = re.search(r"<path[\s\S]*</svg>", (SRC / "trace.svg").read_text("utf-8"))[0].replace("</svg>", "")
     carte("trace.svg", "TRACE", "Suivi du temps passé sur le PC",
-          f'<g transform="translate(196 38) scale(.332)" fill="#fff" fill-rule="evenodd">{trace}</g>', [(120, 130, 26), (490, 210, 18)])
+          f'<g transform="translate(196 38) scale(.332)" fill="#fff" fill-rule="evenodd">{trace}</g>', [(120, 130, 26), (490, 210, 18)], (20, 20, 460, 390))
 
 
 # --- Technos ------------------------------------------------------------------

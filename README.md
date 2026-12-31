@@ -2,20 +2,6 @@
 
 <a href="https://varelia.fr"><img src="assets/kofu.svg" alt="Kofu" width="100%" /></a>
 
-── ୨୧ ──
-
-**kofu — Full-Stack Developer**
-
-Founder · Varelia Studio ♡<br>
-Owner · Varelia RP<br>
-Team Member · FreshPerf
-
-Web • Software • Game Development
-
-↳ [xbio.thimdev.fr/kofu](https://xbio.thimdev.fr/kofu)
-
-── ୨୧ ──
-
 <a href="https://rp.varelia.fr"><img src="assets/varelia-rp.svg" alt="Varelia RP : serveur RP sur Nova-Life, record de 80 joueurs connectés" width="100%" /></a>
 
 <a href="https://modly.varelia.fr"><img src="assets/modly.svg" alt="Modly : plugins et mappings Nova-Life" width="400" /></a>
