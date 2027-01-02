@@ -1,25 +1,30 @@
-<div align="center">
+<a href="https://kofu.varelia.fr"><img src="assets/kofu.jpg" alt="Kofu, développeur indépendant" width="100%"></a>
 
-<a href="https://varelia.fr"><img src="assets/kofu.svg" alt="Kofu" width="100%" /></a>
+Je développe depuis 5 ans, par passion et par curiosité. Cofondateur de [Varelia](https://varelia.fr), membre de l’équipe [FreshPerf](https://freshperf.fr).
 
-<a href="https://rp.varelia.fr"><img src="assets/varelia-rp.svg" alt="Varelia RP : serveur RP sur Nova-Life, record de 80 joueurs connectés" width="100%" /></a>
+### Projets
 
-<a href="https://modly.varelia.fr"><img src="assets/modly.svg" alt="Modly : plugins et mappings Nova-Life" width="400" /></a>
-<a href="https://novamesh.varelia.fr"><img src="assets/novamesh.svg" alt="NovaMesh : créer un plugin C# avec des blocs" width="400" /></a>
-<a href="https://valcademy.varelia.fr"><img src="assets/valcademy.svg" alt="Valcademy : cours de code gratuits" width="400" /></a>
-<a href="https://trace.varelia.fr"><img src="assets/trace.svg" alt="TRACE : suivi du temps passé sur le PC" width="400" /></a>
+**[Varelia RP](https://rp.varelia.fr)**<br>
+Serveur RP sur Nova-Life. Record : 80 joueurs connectés.
+
+**[Modly](https://modly.varelia.fr)**<br>
+Plugins et mappings Nova-Life.
+
+**[NovaMesh](https://novamesh.varelia.fr)**<br>
+Créer un plugin C# avec des blocs.
+
+**[Valcademy](https://valcademy.varelia.fr)**<br>
+Cours de code gratuits.
+
+**[TRACE](https://trace.varelia.fr)**<br>
+Suivi du temps passé sur le PC.
 
 Côté Minecraft, je développe le mod et le bot Discord de **WestForge**, un serveur western.
 
-<p><img src="assets/technos.svg" alt="Technos : C#, TypeScript, JavaScript, Python, React, Next.js, Node.js, Docker" width="100%" /></p>
+### Technos
 
-<a href="https://discord.gg/w5HjMSM3XG"><img src="assets/discord.svg" alt="Discord : le plus rapide" width="264" /></a>
-<a href="mailto:contact@varelia.fr"><img src="assets/mail.svg" alt="Mail, pour un projet : contact@varelia.fr" width="264" /></a>
-<a href="https://messages.varelia.fr"><img src="assets/mot.svg" alt="Envoyer un message, sans inscription" width="264" /></a>
+C#, TypeScript, JavaScript, Python, React, Next.js, Node.js, Docker
 
-</div>
+### Me joindre
 
-<!--
-Kofu
-KOFUDEV
--->
+[Discord](https://discord.gg/w5HjMSM3XG) · [contact@varelia.fr](mailto:contact@varelia.fr) · [Message, sans inscription](https://messages.varelia.fr)
